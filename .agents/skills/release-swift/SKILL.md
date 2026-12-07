@@ -109,6 +109,16 @@ else
 fi
 ```
 
+### 8. Update the Homebrew cask
+
+Stable releases only. The cask lives in [GuilhermeCanto/homebrew-tap](https://github.com/GuilhermeCanto/homebrew-tap) at `Casks/kota.rb`. Set `version` to the new version and `sha256` to the hash of the published `Kota-<version>.dmg` (download it from the release and run `shasum -a 256`), then check and push:
+
+```sh
+brew style --cask guilhermecanto/tap/kota
+brew audit --cask --online guilhermecanto/tap/kota
+brew fetch --cask --force guilhermecanto/tap/kota   # verifies the hash
+```
+
 ## Test build (no release)
 
 `.github/workflows/test-build.yml` builds the same signed, notarized DMG from any branch or commit without a tag, a release, or a feed update, so nobody is offered it. Run `gh workflow run test-build.yml --ref main -f ref=<branch-or-sha>`. It versions the build `<base_version>-test.<shortsha>` (default base `0.8.0-beta.1`) and uploads two artifacts: the DMG and a test `appcast.xml` that lists only that DMG at `http://localhost:8000/`.

@@ -6,7 +6,8 @@ installing it.
 > **Current releases don't update themselves.** Until Kota is signed with an Apple Developer ID, its
 > releases ship with updates off, and **Check for Updates…** stays disabled. To update, download the
 > newest [Kota.dmg](https://github.com/GuilhermeCanto/kota/releases/latest/download/Kota.dmg) and drag
-> it over the installed copy. Your accounts and settings stay. Watch the repository's releases to hear
+> it over the installed copy, or run `brew upgrade --cask kota` if you installed with Homebrew. Your
+> accounts and settings stay. Watch the repository's releases to hear
 > about new versions. The rest of this page describes signed builds.
 
 - **Automatic checks.** About once an hour. A found update shows an **Update Available** banner at the

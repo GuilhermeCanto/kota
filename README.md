@@ -42,6 +42,12 @@ everything by what needs you first.
 2. Open it and drag **Kota** into the ring, onto Applications.
 3. The first time, **right-click Kota → Open**, then **Open** again.
 
+Or with [Homebrew](https://brew.sh), which also installs the `kota` command:
+
+```sh
+brew install --cask guilhermecanto/tap/kota
+```
+
 <details>
 <summary><strong>Why does macOS ask before opening Kota?</strong></summary>
 
@@ -55,7 +61,8 @@ Kota is open source: you can read every line it runs, or [build it yourself](#bu
 **Requirements:** macOS 15 (Sequoia) or later, on Apple Silicon or Intel. The glass look needs
 macOS 26 (Tahoe); older versions get a frosted material instead.
 
-**Updating:** download the newest `Kota.dmg` and drag it over the installed copy. Your accounts and
+**Updating:** download the newest `Kota.dmg` and drag it over the installed copy, or run
+`brew upgrade --cask kota`. Your accounts and
 settings stay. Releases don't update themselves yet; watch this repository to hear about new ones.
 
 ## Features
