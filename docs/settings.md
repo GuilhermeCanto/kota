@@ -1,0 +1,107 @@
+# Settings
+
+Open Settings from the panel's **⋯** menu or press **⌘,**. It has four tabs: General, Display,
+Alerts, and Advanced. Changes apply at once. Hover the ⓘ beside a setting to see what it does.
+
+## General
+
+- **Launch at Login.** Starts Kota when you sign in to your Mac.
+- **Default Tab.** Priority or All Usage, the tab the panel opens to.
+- **Global Shortcut.** Opens and closes the panel from any app. Click the field and press the keys.
+
+## Appearance
+
+- **Theme.** System, Light, or Dark.
+- **Time Format.** Auto (your macOS locale), 12-hour, or 24-hour.
+
+## Menu bar icons
+
+- **Max Items In Menu Bar.** App Icon Only, or Up to 1 through Up to 5 limits, closest to running out
+  first. Others show as a count, like `+7`. The default is Up to 3. See [Menu bar](menu-bar.md).
+- **Always Show In Menu Bar.** The menu bar lists everything Priority does, in its order: Pinned,
+  Running Out, Use It or Lose It, then Used Up. Off by default, showing only what's running out.
+
+## Side dock
+
+- **Show Side Dock.** The strip of usage rings at the screen's edge. On by default. See
+  [Side dock](side-dock.md).
+- **Screen Edge.** Left or Right (the default).
+- **Collapsed.** Folds the dock into its handle.
+- **Reset Size and Position.** Puts the rings back to their default size and the dock back in the
+  middle of its edge.
+
+## Usage display
+
+- **Show Usage As.** `48% used` or `52% left`, on the dashboard and in the menu bar.
+- **Reset Times.** `Resets 3h 25m` or `Resets Wed 4:00 PM`.
+- **Pace Marks.** A tick on each bar and Priority ring where usage would be at an even pace through
+  the window. Off by default.
+
+Click a limit's amount or reset on the dashboard to flip either one.
+
+## Unify Accounts
+
+- **Claude** and **ChatGPT.** Show the provider's accounts as one card, with each limit once. Off by
+  default. It's the same setting as [Unify Multiple Accounts](dashboard.md#unify-multiple-accounts)
+  in the provider's right-click menu.
+
+## Thresholds
+
+- **Warning.** A limit with this much left or less turns orange and moves to Running Out, or stays
+  under Pinned if you pinned it. 20% to 70% left, 30% by default.
+- **Critical.** A limit with this much left or less turns red. 5% to 25% left, 10% by default.
+
+Warning and Critical always count what's left, even with Show Usage As set to Used, and they also
+pick which limits the menu bar shows and when the Warning and Critical alerts notify you. Critical
+always stays under Warning: moving one onto the other pushes the other 5% along.
+
+## Alerts
+
+Each alert has two separate switches. **Priority** lists the limit in Priority.
+**Notify** sends a notification, even with its Priority switch off.
+
+- **Warning** and **Critical.** A limit drops to its threshold or less left. Priority always lists
+  it, so that switch stays on.
+- **Burning Fast.** A limit would run out before it resets at your current pace, however much it
+  has left. Priority lists it under Running Out, or under Pinned if you pinned it. After it notifies
+  you, it waits until the limit's pace eases to 90% of the limit before it can notify again.
+- **Use It or Lose It.** A limit resets within 24 hours with over 50% left. Only for windows longer
+  than a day, such as weekly and monthly limits, never the 5-hour session or a dollar spending cap.
+  Priority lists it in its own section, or under Pinned if you pinned it, and in the menu bar only
+  with Always Show In Menu Bar on.
+
+Priority is on by default for all four, and Notify is off. Turning the first Notify on asks macOS
+for permission. If notifications are off for Kota, click **System Settings** in the notice to
+open **Notifications → Kota** and allow them. An alert notifies once per reset window. All but
+Use It or Lose It notify again once the limit recovers. Click a notification to open All Usage.
+
+## Privacy
+
+- **Privacy Mode.** Shows the app icon instead of your usage, and blurs account names in the panel,
+  while your screen is shared or recorded. Copied pictures blur account names while it's on. Off by
+  default.
+- **Help Make Kota Better.** Sends optional daily account counts by provider. The daily active
+  ping and crash reports don't depend on it.
+
+See [Privacy](privacy.md).
+
+## Command line
+
+- **Terminal Helper.** **Install…** links `/usr/local/bin/kota` to the app's `kota`
+  command, after a macOS administrator prompt. **Uninstall** removes the link. It reads
+  **Unavailable** when something Kota didn't install sits at that path. See
+  [Command line](cli.md).
+
+## Debug
+
+- **Log Level.** Error, Warning, Info (default), or Debug. Choose Debug while you reproduce a
+  problem. See [Debugging](debugging.md).
+
+## Updates
+
+- **Check Automatically.** Checks about once an hour and shows **Update Available** on the
+  dashboard.
+- **Beta Updates.** Includes pre-release builds.
+- **Check for Updates…** checks now.
+
+The dev build disables these. See [Updates](updates.md).
