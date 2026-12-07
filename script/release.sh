@@ -312,8 +312,12 @@ if [ "$NOTARIZE" = "1" ]; then
   echo "==> notarized + stapled"
 fi
 
+# The same DMG under a fixed name, uploaded beside the versioned one so
+# https://github.com/GuilhermeCanto/kota/releases/latest/download/Kota.dmg always serves the newest.
+cp "$DMG_PATH" "$DIST_DIR/$APP_NAME.dmg"
+
 echo "==> done"
-echo "    DMG:  $DMG_PATH"
+echo "    DMG:  $DMG_PATH (also $DIST_DIR/$APP_NAME.dmg)"
 echo "    dSYM: $APP_DSYM."
 if [ -n "$SPARKLE_PUBLIC_KEY" ]; then
   echo "    The appcast is generated from this DMG by generate_appcast (see release.yml)."

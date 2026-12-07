@@ -1,7 +1,12 @@
 name: Release
 
 # Create the tag's GitHub Release as a draft with its notes, then tag a version to ship it:
-# `git tag v0.7.0 && git push origin v0.7.0`.
+# `git tag v0.1.0 && git push origin v0.1.0`.
+#
+# Two modes, picked by whether the APPLE_CERTIFICATE secret is set:
+#   - Developer ID: signs with the hardened runtime, notarizes, and publishes the Sparkle appcast.
+#   - Ad hoc (no Apple Developer account): signs ad hoc, skips notarization and the appcast, and still
+#     publishes the DMG. Installed copies don't update themselves; people download the new DMG.
 # A tag with a pre-release suffix (e.g. v0.7.0-beta.1) publishes to the Early Access channel; a plain
 # tag (v0.7.0) publishes to everyone. The one-time secret/Pages setup is documented in the
 # release-swift skill under .agents/skills/release-swift/.
@@ -28,6 +33,8 @@ concurrency:
 jobs:
   release:
     runs-on: macos-26
+    env:
+      DEVELOPER_ID: ${{ secrets.APPLE_CERTIFICATE != '' && 'true' || 'false' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -79,6 +86,7 @@ jobs:
       # Imports the Developer ID cert into a temporary keychain and adds it to the search list (cleaned up
       # automatically in a post step). Replaces a hand-rolled `security create-keychain`/`import` block.
       - name: Import Developer ID certificate
+        if: env.DEVELOPER_ID == 'true'
         uses: apple-actions/import-codesign-certs@v7
         with:
           # Developer ID Application cert (.p12, base64) used to sign the app and DMG.
@@ -86,6 +94,7 @@ jobs:
           p12-password: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
 
       - name: Resolve signing identity
+        if: env.DEVELOPER_ID == 'true'
         run: |
           # The cert is now in the search list; codesign needs the identity's display name.
           IDENTITY="$(security find-identity -v -p codesigning | awk -F'"' '/Developer ID Application/ {print $2; exit}')"
@@ -93,6 +102,7 @@ jobs:
           echo "CODESIGN_IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
 
       - name: Write Sparkle private key
+        if: env.DEVELOPER_ID == 'true'
         env:
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
         run: |
@@ -100,6 +110,7 @@ jobs:
           echo "SPARKLE_PRIVATE_KEY_FILE=$RUNNER_TEMP/sparkle_ed_private_key" >> "$GITHUB_ENV"
 
       - name: Carry forward the existing appcast
+        if: env.DEVELOPER_ID == 'true'
         run: |
           # generate_appcast works on a folder: it reads the existing appcast.xml there and the new DMG,
           # then writes a merged appcast. "feed/" is that folder. Seed it with the live appcast so prior
@@ -128,6 +139,7 @@ jobs:
       # generate_appcast keys items by build number: a build the feed already has would be merged into
       # that item (keeping its channel and title) instead of getting its own. Stop before building.
       - name: Check the build number is new
+        if: env.DEVELOPER_ID == 'true'
         env:
           TAG: ${{ steps.meta.outputs.tag }}
           BUILD: ${{ steps.meta.outputs.build }}
@@ -136,7 +148,7 @@ jobs:
           [ -f feed/appcast.xml ] || exit 0
           python3 "$RUNNER_TEMP/check_appcast.py" preflight feed/appcast.xml "$TAG" "$BUILD"
 
-      - name: Build, sign, and notarize the DMG
+      - name: Build and sign the DMG (notarized with a Developer ID)
         env:
           SPARKLE_PUBLIC_KEY: ${{ secrets.SPARKLE_PUBLIC_KEY }}
           # Apple ID + app-specific password + team ID for notarytool.
@@ -153,9 +165,14 @@ jobs:
           tag_name: ${{ steps.meta.outputs.tag }}
           name: Kota ${{ steps.meta.outputs.version }}
           prerelease: ${{ steps.meta.outputs.prerelease }}
-          files: dist/Kota-${{ steps.meta.outputs.version }}.dmg
+          # Kota.dmg is the same file under a fixed name, so
+          # https://github.com/<repo>/releases/latest/download/Kota.dmg always serves the newest release.
+          files: |
+            dist/Kota-${{ steps.meta.outputs.version }}.dmg
+            dist/Kota.dmg
 
       - name: Generate appcast with Sparkle
+        if: env.DEVELOPER_ID == 'true'
         env:
           DMG: Kota-${{ steps.meta.outputs.version }}.dmg
           TAG: ${{ steps.meta.outputs.tag }}
@@ -208,11 +225,13 @@ jobs:
           python3 "$RUNNER_TEMP/check_appcast.py" verify feed/appcast.xml "$TAG" --build "$BUILD" "${before_arg[@]}"
 
       - name: Assemble Pages directory
+        if: env.DEVELOPER_ID == 'true'
         run: |
           mkdir -p public
           cp feed/appcast.xml public/appcast.xml
 
       - name: Publish appcast to GitHub Pages
+        if: env.DEVELOPER_ID == 'true'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

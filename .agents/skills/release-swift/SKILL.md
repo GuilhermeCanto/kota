@@ -5,7 +5,7 @@ description: Cut a release of Kota (Swift menu-bar app): pick a version, generat
 
 # Release Swift
 
-Pushing a `v*` tag on `main` runs `.github/workflows/release.yml`, which builds, signs, notarizes, attaches `Kota-<version>.dmg` to the GitHub Release, and updates the Sparkle `appcast.xml` on `gh-pages`. This skill generates the changelog and creates the GitHub Release as a draft with those notes before it pushes the tag. CI reads the notes from that release for Sparkle's update window, then publishes the same release with the DMG.
+Pushing a `v*` tag on `main` runs `.github/workflows/release.yml`, which builds, signs, notarizes, attaches `Kota-<version>.dmg` to the GitHub Release, and updates the Sparkle `appcast.xml` on `gh-pages`. Without the Apple secrets (no `APPLE_CERTIFICATE`), the workflow runs in ad hoc mode instead: it signs ad hoc, skips notarization and the appcast, and still attaches the DMG. Every release also carries `Kota.dmg`, the same file under a fixed name, so `https://github.com/GuilhermeCanto/kota/releases/latest/download/Kota.dmg` always serves the newest stable build; the README's download button points there. In ad hoc mode, skip the appcast checks in steps 5 and 7. This skill generates the changelog and creates the GitHub Release as a draft with those notes before it pushes the tag. CI reads the notes from that release for Sparkle's update window, then publishes the same release with the DMG.
 
 ## Channels
 
@@ -154,4 +154,4 @@ Only include category sections that have entries.
 - The version is the tag; never edit version files.
 - The appcast is append-only: older installs and the other channel's latest build must keep working, so the workflow aborts rather than shrink it.
 
-Release secrets and one-time setup live in the README under [Release setup](../../../README.md#release-setup-one-time).
+Release secrets (all optional; without them releases are ad hoc): `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID`, `SPARKLE_PUBLIC_KEY`, `SPARKLE_PRIVATE_KEY`. See `script/release.sh` for what each one turns on.

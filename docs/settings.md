@@ -80,8 +80,6 @@ Use It or Lose It notify again once the limit recovers. Click a notification to 
 - **Privacy Mode.** Shows the app icon instead of your usage, and blurs account names in the panel,
   while your screen is shared or recorded. Copied pictures blur account names while it's on. Off by
   default.
-- **Help Make Kota Better.** Sends optional daily account counts by provider. The daily active
-  ping and crash reports don't depend on it.
 
 See [Privacy](privacy.md).
 
@@ -98,6 +96,9 @@ See [Privacy](privacy.md).
   problem. See [Debugging](debugging.md).
 
 ## Updates
+
+Releases without an Apple Developer ID ship with updates off, so these controls stay disabled. See
+[Updates](updates.md).
 
 - **Check Automatically.** Checks about once an hour and shows **Update Available** on the
   dashboard.
