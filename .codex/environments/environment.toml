@@ -1,0 +1,26 @@
+version = 1
+name = "Kota"
+
+[setup]
+script = '''
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$CODEX_WORKTREE_PATH"
+swift package resolve
+'''
+
+[[actions]]
+name = "Kota Preview"
+icon = "run"
+command = "./script/build_and_run.sh verify"
+
+[[actions]]
+name = "Build"
+icon = "build"
+command = "./script/build_and_run.sh build"
+
+[[actions]]
+name = "Logs"
+icon = "logs"
+command = "./script/build_and_run.sh logs"
