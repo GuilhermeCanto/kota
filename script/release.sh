@@ -7,7 +7,8 @@ set -euo pipefail
 #
 # Two modes:
 #   - Ad hoc (default, no Apple Developer account): signs ad hoc, skips notarization and leaves Sparkle
-#     updates off. Other Macs open it with right-click > Open (or System Settings > Privacy & Security).
+#     updates off. Other Macs block its first launch until the person clicks Open Anyway in System
+#     Settings > Privacy & Security (right-click > Open no longer does it since macOS 15).
 #   - Developer ID: set CODESIGN_IDENTITY, SPARKLE_PUBLIC_KEY and the NOTARY_* creds. The app is signed
 #     with the hardened runtime, notarized, stapled, and checks the appcast for updates. The appcast is
 #     produced separately by Sparkle's generate_appcast (in release.yml).
@@ -77,7 +78,7 @@ APP_DSYM="$DSYM_DIR/$APP_NAME.app.dSYM"
 # creds without that opt-out is a hard error so CI never publishes an un-notarized DMG.
 NOTARIZE=0
 if [ "$ADHOC" = "1" ]; then
-  echo "NOTE: ad hoc build — not notarized. Other Macs open it with right-click > Open." >&2
+  echo "NOTE: ad hoc build — not notarized. Other Macs allow it in Privacy & Security > Open Anyway." >&2
 elif [ -n "${NOTARY_APPLE_ID:-}" ] && [ -n "${NOTARY_APP_PASSWORD:-}" ] && [ -n "${NOTARY_TEAM_ID:-}" ]; then
   NOTARIZE=1
 elif [ "${ALLOW_UNNOTARIZED:-}" = "1" ]; then

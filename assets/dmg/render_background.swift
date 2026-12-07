@@ -158,8 +158,12 @@ let rounded = NSFont.systemFont(ofSize: 16, weight: .semibold).fontDescriptor.wi
     .flatMap { NSFont(descriptor: $0, size: 16) } ?? .systemFont(ofSize: 16, weight: .semibold)
 draw("Drag Kota into the ring", font: rounded,
      color: NSColor(srgbRed: 0.91, green: 1, blue: 0.953, alpha: 1), at: CGPoint(x: 72, y: 54))
-draw("FIRST LAUNCH · RIGHT-CLICK KOTA → OPEN", font: .monospacedSystemFont(ofSize: 10, weight: .medium),
-     color: NSColor(srgbRed: 0.62, green: 0.75, blue: 0.69, alpha: 1), kern: 0.6, at: CGPoint(x: 72, y: 74))
+// Since macOS 15, right-click > Open no longer lets an app without notarization through; the person
+// opens it once, then allows it in System Settings.
+let hint = NSFont.monospacedSystemFont(ofSize: 10, weight: .medium)
+let hintColor = NSColor(srgbRed: 0.62, green: 0.75, blue: 0.69, alpha: 1)
+draw("IF MACOS BLOCKS THE FIRST LAUNCH:", font: hint, color: hintColor, kern: 0.6, at: CGPoint(x: 72, y: 76))
+draw("PRIVACY & SECURITY → OPEN ANYWAY", font: hint, color: hintColor, kern: 0.6, at: CGPoint(x: 72, y: 91))
 
 NSGraphicsContext.restoreGraphicsState()
 

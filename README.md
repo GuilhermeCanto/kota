@@ -40,7 +40,9 @@ everything by what needs you first.
 1. **[Download Kota.dmg](https://github.com/GuilhermeCanto/kota/releases/latest/download/Kota.dmg)**
    (always the latest version).
 2. Open it and drag **Kota** into the ring, onto Applications.
-3. The first time, **right-click Kota → Open**, then **Open** again.
+3. Open Kota from Applications. The first time, macOS says it "could not verify" Kota: click
+   **Done**, open **System Settings → Privacy & Security**, scroll down, click **Open Anyway** next
+   to Kota, confirm with your password or Touch ID, then click **Open**. You only do this once.
 
 Or with [Homebrew](https://brew.sh), which also installs the `kota` command:
 
@@ -51,9 +53,10 @@ brew install --cask guilhermecanto/tap/kota
 <details>
 <summary><strong>Why does macOS ask before opening Kota?</strong></summary>
 
-Kota isn't signed with an Apple Developer ID yet (that costs $99 a year), so macOS can't vouch for
-who built it and asks you once. Right-click → Open tells it you trust this app. If it still refuses,
-open **System Settings → Privacy & Security** and click **Open Anyway**.
+Kota isn't signed with an Apple Developer ID and notarized by Apple yet (that costs $99 a year), so
+macOS can't vouch for who built it and blocks the first launch. **Open Anyway** in Privacy & Security
+tells it you trust this app. On macOS 15 and later, right-click → Open no longer does this; Privacy &
+Security is the only way.
 
 Kota is open source: you can read every line it runs, or [build it yourself](#build-from-source).
 </details>
